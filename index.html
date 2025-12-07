@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newton's Laws Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <div class="container">
+        <h1>Newton's Laws Calculator</h1>
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('law1')">Law 1: Inertia</button>
+            <button class="tab-button" onclick="switchTab('law2')">Law 2: F=ma</button>
+            <button class="tab-button" onclick="switchTab('law3')">Law 3: Action-Reaction</button>
+            <button class="tab-button" onclick="switchTab('motion')">Motion</button>
+            <button class="tab-button" onclick="switchTab('law4')">Gravitational force</button> 
+            <button class="tab-button" onclick="switchTab('law5')">Coloumns law</button>
+        </div>
+
+        <!-- Law 1: Inertia -->
+        <div id="law1" class="tab-content active">
+            <h2>Newton's First Law: Inertia</h2>
+            <p>An object at rest stays at rest, and an object in motion stays in motion unless acted upon by an external force.</p>
+            <div class="info-box">
+                <h3>Momentum Calculation</h3>
+                <div class="input-group">
+                    <label>Mass (kg):</label>
+                    <input type="number" id="law1_mass" placeholder="Enter mass" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Velocity (m/s):</label>
+                    <input type="number" id="law1_velocity" placeholder="Enter velocity" step="0.01">
+                </div>
+                <button onclick="calculateMomentum()">Calculate Momentum</button>
+                <div class="result" id="law1_result"></div>
+            </div>
+        </div>
+
+        <!-- Law 2: F=ma -->
+        <div id="law2" class="tab-content">
+            <h2>Newton's Second Law: F=ma</h2>
+            <p>The acceleration of an object is directly proportional to the force applied and inversely proportional to its mass.</p>
+            <div class="info-box">
+                <h3>Force Calculation</h3>
+                <div class="input-group">
+                    <label>Mass (kg):</label>
+                    <input type="number" id="law2_mass" placeholder="Enter mass" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Acceleration (m/s²):</label>
+                    <input type="number" id="law2_accel" placeholder="Enter acceleration" step="0.01">
+                </div>
+                <button onclick="calculateForce()">Calculate Force</button>
+                <div class="result" id="law2_force_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Acceleration Calculation</h3>
+                <div class="input-group">
+                    <label>Force (N):</label>
+                    <input type="number" id="law2_force" placeholder="Enter force" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Mass (kg):</label>
+                    <input type="number" id="law2_mass_accel" placeholder="Enter mass" step="0.01">
+                </div>
+                <button onclick="calculateAcceleration()">Calculate Acceleration</button>
+                <div class="result" id="law2_accel_result"></div>
+            </div>
+        </div>
+
+        <!-- Law 3: Action-Reaction -->
+        <div id="law3" class="tab-content">
+            <h2>Newton's Third Law: Action-Reaction</h2>
+            <p>For every action, there is an equal and opposite reaction.</p>
+            <div class="info-box">
+                <h3>Action-Reaction Force Pairs</h3>
+                <div class="input-group">
+                    <label>Action Force (N):</label>
+                    <input type="number" id="law3_force" placeholder="Enter action force" step="0.01">
+                </div>
+                <button onclick="calculateReactionForce()">Calculate Reaction Force</button>
+                <div class="result" id="law3_result"></div>
+            </div>
+        </div>
+
+        <!-- Motion -->
+        <div id="motion" class="tab-content">
+            <h2>Motion Calculations</h2>
+            <div class="info-box">
+                <h3>Kinematic Equations</h3>
+                <div class="input-group">
+                    <label>Initial Velocity (m/s):</label>
+                    <input type="number" id="motion_v0" placeholder="Enter initial velocity" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Acceleration (m/s²):</label>
+                    <input type="number" id="motion_a" placeholder="Enter acceleration" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Time (s):</label>
+                    <input type="number" id="motion_t" placeholder="Enter time" step="0.01">
+                </div>
+                <button onclick="calculateMotion()">Calculate Motion</button>
+                <div class="result" id="motion_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Distance with Velocity</h3>
+                <div class="input-group">
+                    <label>Initial Velocity (m/s):</label>
+                    <input type="number" id="motion_v0_d" placeholder="Enter initial velocity" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Final Velocity (m/s):</label>
+                    <input type="number" id="motion_vf" placeholder="Enter final velocity" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Acceleration (m/s²):</label>
+                    <input type="number" id="motion_a_d" placeholder="Enter acceleration" step="0.01">
+                </div>
+                <button onclick="calculateDistance()">Calculate Distance</button>
+                <div class="result" id="motion_distance_result"></div>
+            </div>
+        </div>
+
+        <!-- Law 4: Gravitational Force -->
+        <div id="law4" class="tab-content">
+            <h2>Newton's Law of Universal Gravitation</h2>
+            <p>Every mass attracts every other mass with a force proportional to the product of their masses and inversely proportional to the square of the distance between them.</p>
+            
+            <div class="info-box">
+                <h3>Gravitational Force (F = G·m₁·m₂/r²)</h3>
+                <div class="input-group">
+                    <label>Mass 1 (kg):</label>
+                    <input type="number" id="grav_mass1" placeholder="Enter first mass" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Mass 2 (kg):</label>
+                    <input type="number" id="grav_mass2" placeholder="Enter second mass" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Distance (m):</label>
+                    <input type="number" id="grav_distance" placeholder="Enter distance" step="0.01">
+                </div>
+                <button onclick="calculateGravitationalForce()">Calculate Gravitational Force</button>
+                <div class="result" id="grav_force_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Weight on Planet Surface</h3>
+                <p>W = m·g (where g is gravitational acceleration)</p>
+                <div class="input-group">
+                    <label>Mass (kg):</label>
+                    <input type="number" id="weight_mass" placeholder="Enter mass" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Gravitational Acceleration (m/s²):</label>
+                    <input type="number" id="weight_g" placeholder="Enter g value" step="0.01" value="9.81">
+                </div>
+                <button onclick="calculateWeight()">Calculate Weight</button>
+                <div class="result" id="weight_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Gravitational Field Strength</h3>
+                <p>g = G·M/r² (Gravitational field at distance r from mass M)</p>
+                <div class="input-group">
+                    <label>Central Mass M (kg):</label>
+                    <input type="number" id="field_mass" placeholder="Enter central mass" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Distance r (m):</label>
+                    <input type="number" id="field_distance" placeholder="Enter distance" step="0.01">
+                </div>
+                <button onclick="calculateGravitationalField()">Calculate Field Strength</button>
+                <div class="result" id="field_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Escape Velocity</h3>
+                <p>v = √(2·G·M/r)</p>
+                <div class="input-group">
+                    <label>Central Mass M (kg):</label>
+                    <input type="number" id="escape_mass" placeholder="Enter central mass" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Distance from Center (m):</label>
+                    <input type="number" id="escape_distance" placeholder="Enter distance" step="0.01">
+                </div>
+                <button onclick="calculateEscapeVelocity()">Calculate Escape Velocity</button>
+                <div class="result" id="escape_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Orbital Velocity</h3>
+                <p>v = √(G·M/r)</p>
+                <div class="input-group">
+                    <label>Central Mass M (kg):</label>
+                    <input type="number" id="orbital_mass" placeholder="Enter central mass" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Orbital Radius r (m):</label>
+                    <input type="number" id="orbital_radius" placeholder="Enter orbital radius" step="0.01">
+                </div>
+                <button onclick="calculateOrbitalVelocity()">Calculate Orbital Velocity</button>
+                <div class="result" id="orbital_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Orbital Period</h3>
+                <p>T = 2π√(r³/G·M)</p>
+                <div class="input-group">
+                    <label>Central Mass M (kg):</label>
+                    <input type="number" id="period_mass" placeholder="Enter central mass" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Orbital Radius r (m):</label>
+                    <input type="number" id="period_radius" placeholder="Enter orbital radius" step="0.01">
+                </div>
+                <button onclick="calculateOrbitalPeriod()">Calculate Orbital Period</button>
+                <div class="result" id="period_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Gravitational Potential Energy</h3>
+                <p>U = -G·M·m/r</p>
+                <div class="input-group">
+                    <label>Central Mass M (kg):</label>
+                    <input type="number" id="potential_mass_central" placeholder="Enter central mass" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Object Mass m (kg):</label>
+                    <input type="number" id="potential_mass_object" placeholder="Enter object mass" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Distance r (m):</label>
+                    <input type="number" id="potential_distance" placeholder="Enter distance" step="0.01">
+                </div>
+                <button onclick="calculatePotentialEnergy()">Calculate Potential Energy</button>
+                <div class="result" id="potential_result"></div>
+            </div>
+        </div>
+
+        <!-- Law 5: Coulomb's Law -->
+        <div id="law5" class="tab-content">
+            <h2>Coulomb's Law</h2>
+            <p>The magnitude of the electrostatic force between two point charges is directly proportional to the product of their charges and inversely proportional to the square of the distance between them.</p>
+
+            <div class="info-box">
+                <h3>Electrostatic Force (F = k·q₁·q₂/r²)</h3>
+                <div class="input-group">
+                    <label>Charge 1 (Coulombs):</label>
+                    <input type="number" id="coulomb_q1" placeholder="Enter charge 1" step="0.000001">
+                </div>
+                <div class="input-group">
+                    <label>Charge 2 (Coulombs):</label>
+                    <input type="number" id="coulomb_q2" placeholder="Enter charge 2" step="0.000001">
+                </div>
+                <div class="input-group">
+                    <label>Distance (m):</label>
+                    <input type="number" id="coulomb_distance" placeholder="Enter distance" step="0.01">
+                </div>
+                <button onclick="calculateCoulombForce()">Calculate Electrostatic Force</button>
+                <div class="result" id="coulomb_force_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Electric Field Strength (E = F/q = k·Q/r²)</h3>
+                <div class="input-group">
+                    <label>Source Charge Q (Coulombs):</label>
+                    <input type="number" id="field_charge" placeholder="Enter source charge" step="0.000001">
+                </div>
+                <div class="input-group">
+                    <label>Distance r (m):</label>
+                    <input type="number" id="field_charge_distance" placeholder="Enter distance" step="0.01">
+                </div>
+                <button onclick="calculateElectricField()">Calculate Electric Field</button>
+                <div class="result" id="electric_field_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Electric Potential (V = k·Q/r)</h3>
+                <div class="input-group">
+                    <label>Source Charge Q (Coulombs):</label>
+                    <input type="number" id="potential_charge" placeholder="Enter source charge" step="0.000001">
+                </div>
+                <div class="input-group">
+                    <label>Distance r (m):</label>
+                    <input type="number" id="potential_charge_distance" placeholder="Enter distance" step="0.01">
+                </div>
+                <button onclick="calculateElectricPotential()">Calculate Electric Potential</button>
+                <div class="result" id="electric_potential_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Electric Potential Energy (U = k·q₁·q₂/r)</h3>
+                <div class="input-group">
+                    <label>Charge 1 (Coulombs):</label>
+                    <input type="number" id="energy_q1" placeholder="Enter charge 1" step="0.000001">
+                </div>
+                <div class="input-group">
+                    <label>Charge 2 (Coulombs):</label>
+                    <input type="number" id="energy_q2" placeholder="Enter charge 2" step="0.000001">
+                </div>
+                <div class="input-group">
+                    <label>Distance r (m):</label>
+                    <input type="number" id="energy_distance" placeholder="Enter distance" step="0.01">
+                </div>
+                <button onclick="calculateElectricPotentialEnergy()">Calculate Potential Energy</button>
+                <div class="result" id="electric_potential_energy_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Force Between Parallel Plates (E = V/d)</h3>
+                <div class="input-group">
+                    <label>Voltage V (Volts):</label>
+                    <input type="number" id="plate_voltage" placeholder="Enter voltage" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Plate Separation d (m):</label>
+                    <input type="number" id="plate_distance" placeholder="Enter separation" step="0.0001">
+                </div>
+                <button onclick="calculateParallelPlateField()">Calculate Field Between Plates</button>
+                <div class="result" id="plate_field_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Capacitance (C = ε₀·A/d or Q = C·V)</h3>
+                <div class="input-group">
+                    <label>Method:
+                        <select id="capacitance_method" onchange="updateCapacitanceMethod()">
+                            <option value="geometric">Geometric (ε₀·A/d)</option>
+                            <option value="charge">Charge-Voltage (Q/V)</option>
+                        </select>
+                    </label>
+                </div>
+                <div id="geometric_method">
+                    <div class="input-group">
+                        <label>Plate Area A (m²):</label>
+                        <input type="number" id="capacitance_area" placeholder="Enter area" step="0.001">
+                    </div>
+                    <div class="input-group">
+                        <label>Plate Separation d (m):</label>
+                        <input type="number" id="capacitance_distance" placeholder="Enter separation" step="0.0001">
+                    </div>
+                </div>
+                <div id="charge_method" style="display:none;">
+                    <div class="input-group">
+                        <label>Charge Q (Coulombs):</label>
+                        <input type="number" id="capacitance_charge" placeholder="Enter charge" step="0.000001">
+                    </div>
+                    <div class="input-group">
+                        <label>Voltage V (Volts):</label>
+                        <input type="number" id="capacitance_voltage" placeholder="Enter voltage" step="0.01">
+                    </div>
+                </div>
+                <button onclick="calculateCapacitance()">Calculate Capacitance</button>
+                <div class="result" id="capacitance_result"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Charge Storage (Q = C·V)</h3>
+                <div class="input-group">
+                    <label>Capacitance (Farads):</label>
+                    <input type="number" id="storage_capacitance" placeholder="Enter capacitance" step="0.000001">
+                </div>
+                <div class="input-group">
+                    <label>Voltage (Volts):</label>
+                    <input type="number" id="storage_voltage" placeholder="Enter voltage" step="0.01">
+                </div>
+                <button onclick="calculateChargeStorage()">Calculate Stored Charge</button>
+                <div class="result" id="storage_result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
